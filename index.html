@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotaka Maeda, PhD</title>
+  <meta name="description" content="Hotaka Maeda, psychometrician researching applications of AI to educational measurement.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5c6370;
+      --line: #e6e2da;
+      --accent: #1f5f8b;
+      --accent-soft: #e8f0f6;
+      --highlight: #fdf6e3;
+      --highlight-line: #e9d9a6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15181c;
+        --surface: #1c2026;
+        --text: #e6e8eb;
+        --muted: #9aa3ad;
+        --line: #2c323a;
+        --accent: #7cb6e0;
+        --accent-soft: #1f2d3a;
+        --highlight: #23211a;
+        --highlight-line: #4a4228;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 820px; margin: 0 auto; padding: 56px 20px 40px; }
+
+    /* Header */
+    .hero { display: flex; gap: 32px; align-items: center; }
+    .photo {
+      flex: 0 0 auto;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+    }
+    .photo-fallback {
+      display: none;
+      align-items: center; justify-content: center;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 48px; color: var(--accent);
+    }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin: 0 0 4px;
+    }
+    .role { color: var(--muted); margin: 0 0 12px; }
+    .bio { margin: 0 0 16px; }
+    .email { margin: 0 0 12px; }
+    .email i { color: var(--muted); margin-right: 8px; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .links a {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .links i { font-size: 1rem; width: 1em; text-align: center; }
+
+    /* Sections */
+    section { margin-top: 48px; }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 .note { font-family: "Inter", sans-serif; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-left: 6px; }
+
+    /* Featured IIT */
+    .feature {
+      background: var(--highlight);
+      border: 1px solid var(--highlight-line);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .feature .kicker { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .feature h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.15rem; margin: 0 0 8px; font-weight: 600; }
+    .feature p { margin: 0 0 12px; }
+    .feature .more { font-weight: 500; }
+
+    /* Publications */
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li { margin: 0 0 16px; padding-left: 14px; border-left: 2px solid var(--line); }
+    .pubs .title { font-weight: 500; }
+    .pubs .meta { color: var(--muted); font-size: 0.92rem; }
+
+    /* Experience */
+    .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin: 0 0 16px; }
+    .entry .what { font-weight: 500; }
+    .entry .org { color: var(--muted); }
+    .entry .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; text-align: right; }
+    .entry .desc { grid-column: 1 / -1; margin: 2px 0 0; font-size: 0.95rem; }
+
+    footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 640px) {
+      .wrap { padding-top: 36px; padding-left: 16px; padding-right: 16px; }
+      .hero { flex-direction: column; text-align: center; gap: 20px; }
+      .photo { width: 132px; height: 132px; }
+      .links { justify-content: center; }
+      h1 { font-size: 1.8rem; }
+      .entry { grid-template-columns: 1fr; }
+      .entry .when { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="hero">
+      <img class="photo" src="profile.png" alt="Photo of Hotaka Maeda"
+           onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
+      <div id="photo-fallback" class="photo photo-fallback" aria-hidden="true">HM</div>
+
+      <div>
+        <h1>Hotaka Maeda, PhD</h1>
+        <p class="role">Senior Psychometrician, Smarter Balanced</p>
+        <p class="email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hotaka.maeda@gmail.com">hotaka.maeda@gmail.com</a></p>
+        <p class="bio">My research focuses on applications of AI to educational measurement.</p>
+
+        <ul class="links">
+          <li><a href="https://scholar.google.com/citations?user=j16xi38AAAAJ&amp;hl=en"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+          <li><a href="https://github.com/hotakamaeda"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/hotaka-maeda-0ba73929/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@hotakamaeda"><i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube</a></li>
+          <li><a href="https://www.reddit.com/r/psychometrics/"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i>r/psychometrics</a></li>
+          <li><a href="https://discord.gg/7eBP5Mr7mw"><i class="fa-brands fa-discord" aria-hidden="true"></i>Psychometricians Discord</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section aria-labelledby="iit-heading">
+      <h2 id="iit-heading">Current Research</h2>
+      <div class="feature">
+        <p class="kicker">Featured</p>
+        <h3>Item Interpretation Theory</h3>
+        <p>Test scores tell users how well a student performed, but not which skills the student did or did not demonstrate. Item Interpretation Theory replaces item scores with written interpretations of each response, accumulates them into a summary of the student's performance, and validates those summaries quantitatively.</p>
+        <a class="more" href="iit/">Learn more about IIT &rarr;</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="pubs-heading">
+      <h2 id="pubs-heading">Selected Publications <span class="note">All open access</span></h2>
+      <ul class="pubs">
+        <li>
+          <div class="title"><a href="iit/">Item Interpretation Theory: Constructing and validating text summaries of student performance</a></div>
+          <div class="meta">Maeda, H., &amp; Lu, Y. Manuscript in preparation.</div>
+        </li>
+        <li>
+          <div class="title"><a href="https://journals.sagepub.com/doi/full/10.1177/00131644261460779">Multimodal test item parameter prediction from text, images, and metadata: Fusing together AI vision and language models</a></div>
+          <div class="meta">Maeda, H., &amp; Lu, Y. (2026). <em>Educational and Psychological Measurement</em>.</div>
+        </li>
+        <li>
+          <div class="title"><a href="https://aclanthology.org/2026.aimecon-wip.17/">Production-ready automated item generation in educational assessment: Integration with operational workflows</a></div>
+          <div class="meta">Maeda, H., Chauhan, K., &amp; Chandrashekar, T. (2026). <em>Proceedings of the AI in Measurement and Education Conference (AIME-Con): Works in Progress</em>, 130&ndash;139.</div>
+        </li>
+        <li>
+          <div class="title"><a href="https://aclanthology.org/2026.aimecon-wip.16/">Automated item evaluation: Predicting item acceptance and rejection using LLM-generated critiques</a></div>
+          <div class="meta">Maeda, H., &amp; Lu, Y. (2026). <em>Proceedings of the AI in Measurement and Education Conference (AIME-Con): Works in Progress</em>, 113&ndash;129.</div>
+        </li>
+        <li>
+          <div class="title"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jedm.70017">Finding words associated with DIF: Predicting differential item functioning using LLMs and explainable AI</a></div>
+          <div class="meta">Maeda, H., &amp; Lu, Y. (2025). <em>Journal of Educational Measurement</em>, 62(4), 883&ndash;906.</div>
+        </li>
+        <li>
+          <div class="title"><a href="https://journals.sagepub.com/doi/full/10.1177/00131644241281053">Field-testing multiple-choice questions with AI examinees: English grammar items</a></div>
+          <div class="meta">Maeda, H. (2025). <em>Educational and Psychological Measurement</em>, 85(2), 221&ndash;244.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="exp-heading">
+      <h2 id="exp-heading">Experience</h2>
+      <div class="entry">
+        <div><span class="what">Senior Psychometrician</span><br><span class="org">Smarter Balanced, University of California, Santa Cruz</span></div>
+        <div class="when">May 2021 &ndash; Present</div>
+      </div>
+      <div class="entry">
+        <div><span class="what">Psychometrician II</span><br><span class="org">National Board of Osteopathic Medical Examiners, Chicago, IL</span></div>
+        <div class="when">May 2018 &ndash; May 2021</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="service-heading">
+      <h2 id="service-heading">Service and Community</h2>
+      <div class="entry">
+        <div><span class="what">Founder and Moderator</span><br><span class="org">Psychometricians Discord Community</span></div>
+        <div class="when">Sep 2025 &ndash; Present</div>
+        <p class="desc">Founded an international professional community of 1,100+ members. Built resource libraries, automated research alerts, and conference tracking tools.</p>
+      </div>
+      <div class="entry">
+        <div><span class="what">Moderator</span><br><span class="org">r/psychometrics Subreddit</span></div>
+        <div class="when">Dec 2025 &ndash; Present</div>
+        <p class="desc">Restored an abandoned forum, grew membership to 5,000, and reestablished community standards.</p>
+      </div>
+      <div class="entry">
+        <div><span class="what">Mentor</span><br><span class="org">Group Mentorship Program</span></div>
+        <div class="when">May 2026 &ndash; Present</div>
+        <p class="desc">Mentor two groups of six PhD students interested in AI research in psychometrics, with weekly meetings.</p>
+      </div>
+      <div class="entry">
+        <div><span class="what">Member</span><br><span class="org">NCME Communications Committee</span></div>
+        <div class="when">May 2026 &ndash; Present</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="edu-heading">
+      <h2 id="edu-heading">Education</h2>
+      <div class="entry">
+        <div><span class="what">Ph.D., Educational Psychology, Educational Statistics and Measurement</span><br><span class="org">University of Wisconsin&ndash;Milwaukee</span></div>
+        <div class="when">2017</div>
+      </div>
+    </section>
+
+    <footer>&copy; 2026 Hotaka Maeda</footer>
+  </main>
+</body>
+</html>
