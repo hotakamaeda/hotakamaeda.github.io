@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item Interpretation Theory | Hotaka Maeda</title>
+  <meta name="description" content="Item Interpretation Theory (IIT) replaces item and test scores with validated written descriptions of student performance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root { --bg:#fbfaf7; --surface:#ffffff; --text:#1f2328; --muted:#5c6370; --line:#e6e2da; --accent:#1f5f8b; --accent-soft:#e8f0f6; --highlight:#fdf6e3; --highlight-line:#e9d9a6; --ph:#b06a00; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#15181c; --surface:#1c2026; --text:#e6e8eb; --muted:#9aa3ad; --line:#2c323a; --accent:#7cb6e0; --accent-soft:#1f2d3a; --highlight:#23211a; --highlight-line:#4a4228; --ph:#e0a040; } }
+    * { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.65; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+    .topnav { display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; margin-bottom:40px; }
+    .topnav nav a { margin-left: 16px; color: var(--muted); }
+    .topnav nav a:hover { color: var(--accent); }
+    h1, h2, h3 { font-family:"Source Serif 4",Georgia,serif; font-weight:600; }
+    h1 { font-size:2.4rem; line-height:1.15; margin:0 0 10px; }
+    .lede { font-size:1.15rem; color:var(--muted); margin:0 0 28px; max-width: 680px; }
+    section { margin-top: 64px; scroll-margin-top: 20px; }
+    h2 { font-size:1.45rem; margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    h3 { font-size:1.1rem; margin:24px 0 8px; }
+    p { margin: 0 0 14px; }
+
+    /* Score vs description */
+    .compare { display:grid; grid-template-columns: 1fr auto 1fr 1.5fr; gap:0; align-items:stretch; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); }
+    .compare > div { padding:18px 20px; }
+    .compare .label { font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .compare .item { font-family:"JetBrains Mono",monospace; font-size:1.6rem; white-space:nowrap; }
+    .compare .score { font-family:"Source Serif 4",serif; font-size:2.6rem; line-height:1; color:var(--muted); border-left:1px solid var(--line); text-align:center; }
+    .compare .vs { display:flex; align-items:center; color:var(--muted); font-size:0.85rem; padding:18px 4px; border-left:1px solid var(--line); }
+    .compare .desc { background:var(--highlight); border-left:1px solid var(--highlight-line); font-family:"Source Serif 4",serif; font-size:1.15rem; }
+    .central { margin-top:22px; padding:16px 20px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-family:"Source Serif 4",serif; font-size:1.15rem; }
+
+    .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:8px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+    .card .num { font-family:"Source Serif 4",serif; color:var(--accent); font-size:1.4rem; line-height:1; }
+    .card h3 { margin:8px 0 6px; font-size:1.02rem; }
+    .card p { font-size:0.93rem; margin:0; color:var(--muted); }
+
+    /* Video */
+    .video { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--surface); border:1px solid var(--line); }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    /* Placeholder marker */
+    .ph { border:2px dashed var(--ph) !important; color:var(--ph); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; font-size:0.95rem; }
+    .ph i { font-size:2rem; }
+    .tag-ph { display:inline-block; font-size:0.7rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--ph); border:1px dashed var(--ph); border-radius:4px; padding:0 5px; margin-left:6px; vertical-align:middle; }
+
+    /* Score report */
+    .tabs { display:flex; gap:6px; margin:0 0 12px; flex-wrap:wrap; }
+    .tabs button { font:inherit; font-size:0.88rem; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); cursor:pointer; }
+    .tabs button[aria-selected="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:500; }
+    .report { display:grid; grid-template-columns: 240px 1fr; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); }
+    .report .scores { padding:20px; border-right:1px solid var(--line); }
+    .report .summary { padding:20px 24px; background:var(--highlight); }
+    .report .head { font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .report .big { font-family:"Source Serif 4",serif; font-size:2.6rem; line-height:1; margin:4px 0; }
+    .report .se { color:var(--muted); font-size:0.9rem; }
+    .levelbar { display:flex; height:10px; border-radius:5px; overflow:hidden; margin:16px 0 6px; }
+    .levelbar span { flex:1; background:var(--line); } .levelbar span.on { background:var(--accent); }
+    .report .level { font-weight:500; }
+    .report .summary p { font-family:"Source Serif 4",serif; font-size:1.06rem; }
+    .caption { font-size:0.88rem; color:var(--muted); margin-top:10px; }
+
+    table { width:100%; border-collapse:collapse; font-size:0.95rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-weight:600; background:var(--accent-soft); }
+    tr:last-child td { border-bottom:0; }
+
+    .fig { margin:8px 0 0; }
+    .fig img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; }
+
+    .chain { list-style:none; padding:0; margin:0; counter-reset:c; }
+    .chain li { counter-increment:c; position:relative; padding:0 0 12px 40px; }
+    .chain li::before { content:counter(c); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:0.85rem; display:flex; align-items:center; justify-content:center; }
+
+    .xab { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin:14px 0 18px; font-family:"Source Serif 4",serif; font-size:1.05rem; }
+    .xab .box { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:8px 14px; }
+    .xab .x { border-color:var(--accent); }
+
+    .results { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin:8px 0 6px; }
+    .stat { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+    .stat .v { font-family:"Source Serif 4",serif; font-size:2rem; line-height:1.1; color:var(--accent); }
+    .stat .k { font-size:0.88rem; color:var(--muted); }
+
+    .resources { display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+    .res { display:flex; gap:14px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; color:var(--text); }
+    .res:hover { border-color:var(--accent); text-decoration:none; }
+    .res i { font-size:1.3rem; color:var(--accent); width:1.4em; text-align:center; margin-top:3px; }
+    .res .t { font-weight:600; } .res .d { font-size:0.9rem; color:var(--muted); }
+
+    .ideas { padding-left:20px; } .ideas li { margin-bottom:6px; }
+    .cta { background:var(--highlight); border:1px solid var(--highlight-line); border-radius:12px; padding:22px 24px; margin-top:20px; }
+    .cta h3 { margin-top:0; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; background:var(--accent); color:#fff; font-weight:500; margin:4px 8px 0 0; }
+    .btn.secondary { background:var(--surface); color:var(--accent); border:1px solid var(--accent); }
+    .btn:hover { text-decoration:none; opacity:0.92; }
+    pre { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-family:"JetBrains Mono",monospace; font-size:0.82rem; line-height:1.5; }
+
+    footer { margin-top:64px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:0.85rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+    @media (max-width: 720px) {
+      h1 { font-size:1.9rem; }
+      .topnav nav { display:none; }
+      .compare { grid-template-columns: 1fr 1fr; }
+      .compare .vs { display:none; }
+      .compare .item { font-size:1.3rem; }
+      table { font-size:0.85rem; } th, td { padding:8px; }
+      .compare .desc { grid-column: 1 / -1; border-left:0; border-top:1px solid var(--highlight-line); }
+      .cards, .results, .resources { grid-template-columns: 1fr; }
+      .report { grid-template-columns: 1fr; }
+      .report .scores { border-right:0; border-bottom:1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topnav">
+      <a href="../">&larr; Hotaka Maeda</a>
+      <nav>
+        <a href="#idea">Idea</a>
+        <a href="#report">Score report</a>
+        <a href="#research">Research</a>
+        <a href="#involved">Get involved</a>
+      </nav>
+    </div>
+
+    <header>
+      <h1>Item Interpretation Theory</h1>
+      <p class="lede">An assessment theory that describes what students did in words, instead of reducing their responses to numbers.</p>
+    </header>
+
+    <!-- 1. ONE-SCREEN EXPLANATION -->
+    <section id="idea" style="margin-top:0">
+      <div class="compare" role="figure" aria-label="An item, its score, and its interpretation">
+        <div><div class="label">Item response</div><div class="item">5 + 4 = 9</div></div>
+        <div class="score"><div class="label" style="font-family:Inter,sans-serif">Score</div>1</div>
+        <div class="vs">vs.</div>
+        <div class="desc"><div class="label" style="font-family:Inter,sans-serif">Interpretation</div>The student was able to add two one-digit integers.</div>
+      </div>
+      <p style="margin-top:16px">A score of 1 says nothing about what the item measured or how hard it was. The description tells you it was a math item, an addition item, and an easy one. IIT interprets every response this way, summarizes the interpretations into a description of the student's performance, and validates that description before anyone reads it.</p>
+      <div class="central">Interpreting work products in words keeps assessment data connected to the test domain, from the response to the report.</div>
+
+      <h3>Three consequences</h3>
+      <div class="cards">
+        <div class="card"><div class="num">1</div><h3>Information is retained</h3><p>Descriptions keep information about the domain and item difficulty that a 0 or 1 throws away. No item calibration is needed.</p></div>
+        <div class="card"><div class="num">2</div><h3>Users get a validated interpretation</h3><p>Test developers write and validate the interpretation, instead of leaving users to interpret a number.</p></div>
+        <div class="card"><div class="num">3</div><h3>Quantities come from words</h3><p>Scores can still be extracted from the text when they are needed, for example by scoring the summaries.</p></div>
+      </div>
+    </section>
+
+    <!-- 3. VIDEO -->
+    <section id="video">
+      <h2>Watch the introduction</h2>
+      <!-- To embed: replace the div below with
+           <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Item Interpretation Theory introduction" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      -->
+      <div class="video ph"><i class="fa-brands fa-youtube"></i><div>Placeholder: 10 minute introductory talk (YouTube embed)</div></div>
+    </section>
+
+    <!-- 2. EXAMPLE SCORE REPORT -->
+    <section id="report">
+      <h2>Scores and summaries, side by side</h2>
+      <p>IIT and measurement have nearly opposite strengths. Measurement places students on one scale, which is what pass/fail decisions need. IIT describes each student without comparing them to anyone, which suits feedback and fully personalized tests. Both can be built from the same responses.</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-v="teacher">Teacher</button>
+        <button role="tab" aria-selected="false" data-v="short">Teacher, one sentence</button>
+        <button role="tab" aria-selected="false" data-v="student">Student</button>
+      </div>
+      <div class="report">
+        <div class="scores">
+          <div class="head">From measurement (IRT)</div>
+          <div>Grade 3 ELA scale score</div>
+          <div class="big">2432</div>
+          <div class="se">&plusmn; 24 standard error</div>
+          <div class="levelbar"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          <div class="level">Level 3: Standard Met</div>
+        </div>
+        <div class="summary">
+          <div class="head">From IIT <span class="tag-ph">Placeholder text</span></div>
+          <div data-panel="teacher">
+            <p>The student identified main ideas and key details in literary and informational passages, and used details to explain a character's actions. The student determined the meaning of common words from context but had difficulty with figurative language. In writing, the student organized ideas in a logical order and used linking words, though conclusions were often missing. The student frequently made errors with irregular plural nouns.</p>
+          </div>
+          <div data-panel="short" hidden>
+            <p>The student understands main ideas and key details in grade-level texts, but has difficulty with figurative language and writing conclusions.</p>
+          </div>
+          <div data-panel="student" hidden>
+            <p>You do a great job reading and understanding stories. You can find the most important ideas and explain why characters do things. Next, practice figuring out what phrases like "raining cats and dogs" really mean, and try ending your writing with a strong closing sentence.</p>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Fictional grade 3 student. All three descriptions come from the same item responses. <span class="tag-ph">Replace with paper examples</span></p>
+    </section>
+
+    <!-- 4. FOR RESEARCHERS -->
+    <section id="research">
+      <h2>For researchers</h2>
+      <div class="resources">
+        <a class="res" href="#"><i class="fa-solid fa-file-lines"></i><div><div class="t">Preprint <span class="tag-ph">Link</span></div><div class="d">Maeda, H., &amp; Lu, Y. Item Interpretation Theory: Constructing and validating text summaries of student performance.</div></div></a>
+        <a class="res" href="#"><i class="fa-solid fa-person-chalkboard"></i><div><div class="t">Recorded talk <span class="tag-ph">Link</span></div><div class="d">Full conference presentation with slides.</div></div></a>
+      </div>
+
+      <h3>Validity argument</h3>
+      <p>Summaries are interpretations, so the argument-based approach to validity applies to them directly. Each summary rests on a chain of inferences from the student's responses to a decision.</p>
+      <ol class="chain" style="margin-top:18px">
+        <li><strong>Interpretation.</strong> Item interpretations represent the work products.</li>
+        <li><strong>Summarization.</strong> Item interpretations are represented in the summary.</li>
+        <li><strong>Generalization.</strong> The summary is stable across items, interpreters, and summarizers.</li>
+        <li><strong>Extrapolation.</strong> The summary predicts performance outside the test.</li>
+        <li><strong>Decision.</strong> Readers make appropriate decisions from the summary.</li>
+      </ol>
+
+      <h3>Binary judgments</h3>
+      <p>Most of the evidence comes from one simple task. Given three pieces of text, a judge decides whether A or B is closer to X. Averaged over thousands of judgments, the same task answers many different questions.</p>
+      <div class="xab"><span class="box x">X</span><span>is closer to</span><span class="box">A</span><span>or</span><span class="box">B</span><span>?</span></div>
+      <table>
+        <thead><tr><th>Question</th><th>X</th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><td>Does the interpretation represent the response?</td><td>Work product</td><td>Its interpretation</td><td>Interpretation of another response</td></tr>
+          <tr><td>Do humans and AI agree?</td><td>Human-written summary</td><td>AI summary, same student</td><td>AI summary, different student</td></tr>
+          <tr><td>Is the summary stable?</td><td>Summary of 20 items</td><td>Summary of 18 items</td><td>Summary of 15 items</td></tr>
+          <tr><td>How high is the performance?</td><td>Target dimension</td><td>Summary of student 1</td><td>Summary of student 2</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Stability judgments near 50% mean removing items no longer changes the summary. Performance judgments are scaled with a Bradley-Terry-Luce model.</p>
+
+      <h3>Results from grade 3 English language arts</h3>
+      <div class="results">
+        <div class="stat"><div class="v">.90</div><div class="k">Summary stability with a 23-item test</div></div>
+        <div class="stat"><div class="v">.91</div><div class="k">Correlation of summary scores with grade 3 IRT scores</div></div>
+        <div class="stat"><div class="v">.72</div><div class="k">Correlation with grade 4 IRT scores one year later</div></div>
+      </div>
+
+      <h3>The role of AI</h3>
+      <p>IIT does not require AI, but it is designed to use it. Language models interpret, summarize, and judge, and each role is narrow. Interpreting focuses on one item and creates nothing new. Summarizing condenses existing interpretations. Judging has only two possible answers.</p>
+    </section>
+
+    <!-- 5. GET INVOLVED -->
+    <section id="involved">
+      <h2>Get involved</h2>
+      <div class="resources">
+        <a class="res" href="https://github.com/hotakamaeda/iit"><i class="fa-brands fa-github"></i><div><div class="t">Python package</div><div class="d">Interpret, summarize, and run binary judgments on your own data.</div></div></a>
+        <a class="res" href="#"><i class="fa-solid fa-message"></i><div><div class="t">Example prompts <span class="tag-ph">Link</span></div><div class="d">Prompts used for interpretation, summarization, and judging.</div></div></a>
+        <a class="res" href="#"><i class="fa-solid fa-file-pen"></i><div><div class="t">Example summaries <span class="tag-ph">Link</span></div><div class="d">Item interpretations and student summaries from the study.</div></div></a>
+        <a class="res" href="#"><i class="fa-solid fa-book"></i><div><div class="t">Tutorial <span class="tag-ph">Link</span></div><div class="d">A walkthrough from responses to a validated summary.</div></div></a>
+      </div>
+
+      <h3>Open study ideas <span class="tag-ph">Placeholder list</span></h3>
+      <ul class="ideas">
+        <li>Applying IIT to math, science, or constructed-response items</li>
+        <li>Fully personalized tests built with automated item generation</li>
+        <li>Short exams where measurement models are not practical</li>
+        <li>Whether teachers make better decisions with summaries than with scores</li>
+        <li>Comparing human and AI interpreters across item types</li>
+        <li>Using IIT summaries alongside IRT scores in operational reporting</li>
+      </ul>
+
+      <div class="cta">
+        <h3>Lead your own IIT study</h3>
+        <p>IIT needs more research than one person can do. I am looking for researchers who want to lead their own IIT studies with their own questions and data. You would be first author on your paper, and I can help with design, analysis, and feedback as a co-author.</p>
+        <a class="btn" href="#"><i class="fa-solid fa-hand"></i>Express interest</a>
+        <a class="btn secondary" href="mailto:hotaka.maeda@gmail.com"><i class="fa-solid fa-envelope"></i>Email me</a>
+        <span class="tag-ph">Google Form link</span>
+      </div>
+
+      <h3>Cite</h3>
+<pre>@unpublished{maeda_iit,
+  author = {Maeda, Hotaka and Lu, Yikai},
+  title  = {Item Interpretation Theory: Constructing and Validating
+            Text Summaries of Student Performance},
+  note   = {Manuscript in preparation},
+  year   = {2026}
+}</pre>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Hotaka Maeda</span>
+      <a href="../">Back to home</a>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+        document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.v; });
+      });
+    });
+  </script>
+</body>
+</html>
